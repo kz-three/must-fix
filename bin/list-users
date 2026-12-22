@@ -1,0 +1,10 @@
+#!/bin/sh
+
+# List the users of the MCP server: email, role, created and last used.
+
+set -eu
+
+# Compose reads docker-compose.yml and .env from the must-fix folder, this script's parent.
+
+cd "$(dirname "$0")/.."
+exec docker compose exec mcp python3 /app/users.py list

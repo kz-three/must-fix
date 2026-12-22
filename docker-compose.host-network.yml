@@ -1,0 +1,26 @@
+# must-fix with Docker's host networking, for a host where Docker's published ports would bypass the
+# firewall (see "An internet-facing host" in README.md). It holds only what differs from
+# docker-compose.yml. Select it by adding this line to .env:
+#
+#   COMPOSE_FILE=docker-compose.yml:docker-compose.host-network.yml
+#
+# Every service then uses the host's own network: the MCP server listens on the host's port 8091 and
+# the API, if its profile is on, on 8090 (MCP_PORT and API_PORT don't apply), behind the host's own
+# firewall. The Trivy server, published nowhere under standard networking, listens on 127.0.0.1 only,
+# and the other services reach it there.
+
+services:
+  trivy-server:
+    network_mode: host
+    command: ["server", "--listen", "127.0.0.1:4954"]
+  api:
+    network_mode: host
+    ports: !reset []
+    environment: [TRIVY_SERVER=http://127.0.0.1:4954]
+  mcp:
+    network_mode: host
+    ports: !reset []
+    environment: [TRIVY_SERVER=http://127.0.0.1:4954]
+  scheduler:
+    network_mode: host
+    environment: [TRIVY_SERVER=http://127.0.0.1:4954]

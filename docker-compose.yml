@@ -1,0 +1,278 @@
+# must-fix: a daily report of installed software affected by actively exploited vulnerabilities.
+# All settings live in .env (copy env.example). See README.md.
+
+name: must-fix
+
+x-trivy-image: &trivy-image ghcr.io/aquasecurity/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
+
+x-hardening: &hardening
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  tmpfs: [/tmp]
+  restart: unless-stopped
+
+services:
+
+  # Holds the vulnerability database and keeps it updated; every scan is a client of it. Only the other
+  # services reach it, on Compose's internal network: it publishes no port (with host networking,
+  # docker-compose.host-network.yml, it listens on 127.0.0.1 only).
+
+  trivy-server:
+    container_name: must-fix-trivy-server
+    image: *trivy-image
+    command: ["server", "--listen", "0.0.0.0:4954"]
+    environment:
+      - TRIVY_TOKEN=${LAN_TOKEN:?set LAN_TOKEN in .env}
+    volumes:
+      - trivy-db:/root/.cache/trivy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:4954/healthz"]
+      interval: 30s
+      timeout: 5s
+
+      # The first start downloads the database.
+
+      start_period: 10m
+    <<: *hardening
+
+  # LAN hosts POST their package list and get their must-fix report back (mustfix/send-inventory.sh).
+  # Optional: it runs only when COMPOSE_PROFILES in .env names api.
+
+  api:
+    container_name: must-fix-api
+    profiles: [api]
+
+    # Built by the mcp service.
+
+    image: must-fix:local
+    pull_policy: never
+    command: ["python3", "/app/api.py"]
+    environment:
+      - LAN_TOKEN=${LAN_TOKEN:?set LAN_TOKEN in .env}
+      - VULNCHECK_API_TOKEN=${VULNCHECK_API_TOKEN:?set VULNCHECK_API_TOKEN in .env}
+      - TRIVY_SERVER=http://trivy-server:4954
+      - TRIVY_TOKEN=${LAN_TOKEN}
+      - KEV_MAX_AGE_HOURS=${KEV_MAX_AGE_HOURS:-12}
+      - VULNCHECK_PAID=${VULNCHECK_PAID:-false}
+      - TLS_CERT=${TLS_CERT:-fullchain.pem}
+      - TLS_KEY=${TLS_KEY:-privkey.pem}
+      - CONNECTIONS_PER_ADDRESS=${CONNECTIONS_PER_ADDRESS:-20}
+      - TLS_HANDSHAKE_SECONDS=${TLS_HANDSHAKE_SECONDS:-10}
+      - HEADER_SECONDS=${HEADER_SECONDS:-10}
+      - BODY_SECONDS=${BODY_SECONDS:-60}
+      - API_CONCURRENT_SCANS=${API_CONCURRENT_SCANS:-2}
+
+    # At most API_MEMORY_LIMIT of memory, swap included, so that a burst of submissions or a huge
+    # package list can't take memory from the host's other services: past it, the kernel stops a
+    # process in this container (a scan, or the API, which Docker then restarts). A scan's memory grows
+    # with the size of its list, so the limit must leave room for API_CONCURRENT_SCANS of the largest
+    # lists at once.
+
+    mem_limit: ${API_MEMORY_LIMIT:-5g}
+    memswap_limit: ${API_MEMORY_LIMIT:-5g}
+
+    # The data folder; the folder holding the HTTPS certificate and key (TLS_DIR), read-only.
+
+    volumes:
+      - ./data:/data
+      - ${TLS_DIR:-./data/tls}:/tls:ro
+    ports:
+      - "${API_PORT:-8090}:8090"
+
+    # The health check uses HTTPS when the certificate TLS_CERT names exists, as the API does. It
+    # doesn't verify the certificate, which names the host, not 127.0.0.1.
+
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import os, ssl, urllib.request; s = 'https' if os.path.exists('/tls/' + os.environ['TLS_CERT']) else 'http'; urllib.request.urlopen(s + '://127.0.0.1:8090/health', context=ssl._create_unverified_context())"]
+      interval: 60s
+      timeout: 5s
+    depends_on:
+      trivy-server:
+        condition: service_healthy
+    <<: *hardening
+
+  # MCP server for Claude Code: check pasted software lists, fetch this host's report. Each client
+  # sends its user's own token (mustfix/users.py); LAN_TOKEN serves here only as the Trivy server's.
+
+  mcp:
+    container_name: must-fix-mcp
+
+    # Builds the image shared by api, mcp and scheduler: mcp always runs, while api is optional.
+
+    build: ./mustfix
+    image: must-fix:local
+    command: ["/opt/venv/bin/python", "/app/mcp_server.py"]
+    environment:
+      - VULNCHECK_API_TOKEN=${VULNCHECK_API_TOKEN:?set VULNCHECK_API_TOKEN in .env}
+      - TRIVY_SERVER=http://trivy-server:4954
+      - TRIVY_TOKEN=${LAN_TOKEN:?set LAN_TOKEN in .env}
+      - KEV_MAX_AGE_HOURS=${KEV_MAX_AGE_HOURS:-12}
+      - MCP_PUBLIC_URL=${MCP_PUBLIC_URL:-}
+      - VULNCHECK_PAID=${VULNCHECK_PAID:-false}
+      - TLS_CERT=${TLS_CERT:-fullchain.pem}
+      - TLS_KEY=${TLS_KEY:-privkey.pem}
+      - RATE_LIMIT=${RATE_LIMIT:-30}
+      - BAN_AFTER_FAILURES=${BAN_AFTER_FAILURES:-10}
+      - BAN_HOURS=${BAN_HOURS:-24}
+      - CONNECTIONS_PER_ADDRESS=${CONNECTIONS_PER_ADDRESS:-20}
+      - TLS_HANDSHAKE_SECONDS=${TLS_HANDSHAKE_SECONDS:-10}
+      - HEADER_SECONDS=${HEADER_SECONDS:-10}
+      - BODY_SECONDS=${BODY_SECONDS:-60}
+      - MCP_CONCURRENT_SCANS=${MCP_CONCURRENT_SCANS:-2}
+      - INDEX_TIMEOUT_SECONDS=${INDEX_TIMEOUT_SECONDS:-10}
+
+    # At most MCP_MEMORY_LIMIT of memory, swap included, so that a flood of requests or a huge package
+    # list can't take memory from the host's other services: past it, the kernel stops a process in
+    # this container (a check, or the server, which Docker then restarts). A scan's memory grows with
+    # the size of its list, so the limit must leave room for MCP_CONCURRENT_SCANS of the largest lists
+    # at once, and for the weekly rebuild of the NVD product index.
+
+    mem_limit: ${MCP_MEMORY_LIMIT:-5g}
+    memswap_limit: ${MCP_MEMORY_LIMIT:-5g}
+
+    # KEV list; distro package indexes, the NVD product index and the KEV CVE records (cache); the
+    # learned map from software names to NVD products (maps); the users, their roles and their tokens'
+    # hashes (users); the record of bans, which a restart reloads (bans); the nightly reports, read-only; the folder holding the HTTPS certificate and key
+    # (TLS_DIR), read-only; DESCRIPTION.md, read-only, for the help tool's detailed answer.
+
+    volumes:
+      - ./data/kev:/data/kev
+      - ./data/cache:/data/cache
+      - ./data/maps:/data/maps
+      - ./data/users:/data/users
+      - ./data/bans:/data/bans
+      - ./data/reports:/data/reports:ro
+      - ${TLS_DIR:-./data/tls}:/tls:ro
+      - ./DESCRIPTION.md:/docs/DESCRIPTION.md:ro
+    ports:
+      - "${MCP_PORT:-8091}:8091"
+
+    # As for the API: HTTPS when the certificate TLS_CERT names exists, which isn't verified.
+
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import os, ssl, urllib.request; s = 'https' if os.path.exists('/tls/' + os.environ['TLS_CERT']) else 'http'; urllib.request.urlopen(s + '://127.0.0.1:8091/health', context=ssl._create_unverified_context())"]
+      interval: 60s
+      timeout: 5s
+    depends_on:
+      trivy-server:
+        condition: service_healthy
+    <<: *hardening
+
+  # Runs the daily report, then (optionally) Claude Code writes the action plan.
+
+  scheduler:
+    container_name: must-fix-scheduler
+
+    # Built by the mcp service.
+
+    image: must-fix:local
+    pull_policy: never
+    command: ["python3", "/app/scheduler.py"]
+    environment:
+      - VULNCHECK_API_TOKEN=${VULNCHECK_API_TOKEN:?set VULNCHECK_API_TOKEN in .env}
+      - TRIVY_SERVER=http://trivy-server:4954
+      - TRIVY_TOKEN=${LAN_TOKEN:?set LAN_TOKEN in .env}
+      - HOST_NAME=${HOST_NAME:-}
+      - TZ=${TZ:-UTC}
+      - SCHEDULE_TIME=${SCHEDULE_TIME:-03:17}
+      - RUN_ON_START=${RUN_ON_START:-false}
+      - KEV_MAX_AGE_HOURS=${KEV_MAX_AGE_HOURS:-12}
+      - VULNCHECK_PAID=${VULNCHECK_PAID:-false}
+      - REPORT_CRITICAL=${REPORT_CRITICAL:-true}
+      - REPORT_KEEP_DAYS=${REPORT_KEEP_DAYS:-7}
+      - STALE_DAYS=${STALE_DAYS:-7}
+      - CLAUDE_PLAN=${CLAUDE_PLAN:-auto}
+      - CLAUDE_MODEL=${CLAUDE_MODEL:-opus}
+      - CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN:-}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - MAIL_TO=${MAIL_TO:-}
+      - MAIL_FROM=${MAIL_FROM:-}
+      - MAIL_FORMAT=${MAIL_FORMAT:-text}
+      - SMTP_HOST=${SMTP_HOST:-}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_USER=${SMTP_USER:-}
+      - SMTP_PASSWORD=${SMTP_PASSWORD:-}
+
+      # The scan of the running containers' images (on only with SCAN_CONTAINERS, and the Docker proxy
+      # runs only with the containers profile), and the proxy's socket file, in the docker-proxy volume.
+
+      - SCAN_CONTAINERS=${SCAN_CONTAINERS:-false}
+      - CONTAINER_EXCLUDE=${CONTAINER_EXCLUDE:-}
+      - SCAN_CONTAINER_JAVA=${SCAN_CONTAINER_JAVA:-false}
+      - JAVA_DB_REFRESH_DAYS=${JAVA_DB_REFRESH_DAYS:-90}
+      - DOCKER_PROXY_SOCKET=/docker-proxy/docker.sock
+    volumes:
+      - ./data:/data
+
+      # This host's OS details and package database, read-only, each at its host path under
+      # /host/root, where Trivy scans them. HOST_PKG_DB in .env says where the package database is;
+      # the scheduler won't start if that folder doesn't exist.
+
+      - /etc/os-release:/host/root/etc/os-release:ro
+      - type: bind
+        source: ${HOST_PKG_DB:-/var/lib/dpkg}
+        target: /host/root${HOST_PKG_DB:-/var/lib/dpkg}
+        read_only: true
+        bind:
+          create_host_path: false
+      - /etc/hostname:/host/hostname:ro
+
+      # Optional software list (SOFTWARE_LIST_PATH in .env); /dev/null means "none".
+
+      - type: bind
+        source: ${SOFTWARE_LIST_PATH:-/dev/null}
+        target: /config/software.md
+        read_only: true
+        bind:
+          create_host_path: false
+
+      # This installation's own plug-ins (PLUGINS_DIR in .env): its plugins.json and the programs it
+      # names, read-only. Only the scheduler runs plug-ins, so no other service mounts the folder; Docker
+      # creates it, empty, if it doesn't exist.
+
+      - ${PLUGINS_DIR:-./plugins}:/plugins:ro
+
+      # The Docker proxy's socket file, through which the scheduler lists the running containers and Trivy
+      # reads their images. Only the proxy and the scheduler mount this volume.
+
+      - docker-proxy:/docker-proxy
+    depends_on:
+      trivy-server:
+        condition: service_healthy
+    <<: *hardening
+
+  # A read-only proxy for Docker's API, so that the scheduler can scan the images of the running
+  # containers without the Docker socket, which is root on the host: the socket is mounted read-only
+  # into this service alone. Optional: it runs only when COMPOSE_PROFILES in .env names containers.
+  #
+  # Its rules are the image's own (haproxy.cfg.template) with one narrowed, docker-proxy/haproxy.cfg.template:
+  # reading only (GET), and only the list of running containers, the images (an image's details,
+  # history and export among them) and the ping and version a Docker client asks for first. A
+  # container's settings, files, logs and processes are refused, since they hold other services'
+  # secrets and data. Compare the copy with the image's whenever the image is updated.
+  #
+  # It has no network and listens only on a socket file (BIND_CONFIG) in the docker-proxy volume, under
+  # standard and host networking alike. HAProxy writes its process ID file in /run, hence the tmpfs
+  # there too.
+
+  docker-proxy:
+    container_name: must-fix-docker-proxy
+    image: tecnativa/docker-socket-proxy@sha256:be1ac64f33bd82043beb504822a17ba6b71668ea1ad7cf51a9a01d27bb7ab047
+    profiles: [containers]
+    network_mode: none
+    environment:
+      - CONTAINERS=1
+      - IMAGES=1
+      - EVENTS=0
+      - BIND_CONFIG=/docker-proxy/docker.sock
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./docker-proxy/haproxy.cfg.template:/usr/local/etc/haproxy/haproxy.cfg.template:ro
+      - docker-proxy:/docker-proxy
+    <<: *hardening
+    tmpfs: [/tmp, /run]
+
+volumes:
+  trivy-db:
+  docker-proxy:

@@ -1,0 +1,46 @@
+{
+ "f5 nginx": {
+  "by": "must-fix",
+  "cpes": [
+   "cpe:2.3:a:f5:nginx",
+   "cpe:2.3:a:f5:nginx_open_source"
+  ],
+  "date": "2026-12-07",
+  "why": "NVD files the CVEs of nginx 1.x under f5:nginx and f5:nginx_open_source and links neither to the other, so search checks one of them: on 2026-12-07, nginx 1.18.0 had CVE-2023-44487 (exploited) only under f5:nginx, and CVE-2026-123007 and CVE-2026-42945 (exploited) only under f5:nginx_open_source."
+ },
+ "f5 nginx open source": {
+  "by": "must-fix",
+  "cpes": [
+   "cpe:2.3:a:f5:nginx",
+   "cpe:2.3:a:f5:nginx_open_source"
+  ],
+  "date": "2026-12-07",
+  "why": "As for f5 nginx."
+ },
+ "nginx": {
+  "by": "must-fix",
+  "cpes": [
+   "cpe:2.3:a:f5:nginx",
+   "cpe:2.3:a:f5:nginx_open_source"
+  ],
+  "date": "2026-12-07",
+  "why": "As for f5 nginx."
+ },
+ "nginx open source": {
+  "by": "must-fix",
+  "cpes": [
+   "cpe:2.3:a:f5:nginx",
+   "cpe:2.3:a:f5:nginx_open_source"
+  ],
+  "date": "2026-12-07",
+  "why": "As for f5 nginx."
+ },
+ "wordpress": {
+  "by": "must-fix",
+  "cpes": [
+   "cpe:2.3:a:wordpress:wordpress"
+  ],
+  "date": "2026-12-07",
+  "why": "Search also checks WordPress plugins named after WordPress, whose CVEs are then reported as WordPress's own: on 2026-12-07, WordPress 6.4.1 got the miniorange login plugin's exploited CVE-2023-2982."
+ }
+}

@@ -1,0 +1,10 @@
+#!/bin/sh
+
+# Write the report now, without Claude's action plan or the email.
+
+set -eu
+
+# Compose reads docker-compose.yml and .env from the must-fix folder, this script's parent.
+
+cd "$(dirname "$0")/.."
+exec docker compose exec scheduler python3 /app/must_fix.py

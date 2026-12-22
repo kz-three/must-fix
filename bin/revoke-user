@@ -1,0 +1,13 @@
+#!/bin/sh
+
+# Delete a user of the MCP server; their token stops working.
+#
+#   bin/revoke-user alice@example.com
+
+set -eu
+EMAIL="${1:?usage: bin/revoke-user <email>}"
+
+# Compose reads docker-compose.yml and .env from the must-fix folder, this script's parent.
+
+cd "$(dirname "$0")/.."
+exec docker compose exec mcp python3 /app/users.py revoke "$EMAIL"

@@ -1,0 +1,21 @@
+#!/bin/sh
+
+# Add a user of the MCP server and print their token, which is shown only this once. The role is user,
+# or admin with --admin.
+#
+#   bin/add-user alice@example.com
+#   bin/add-user bob@example.com --admin
+
+set -eu
+USAGE="usage: bin/add-user <email> [--admin]"
+EMAIL="${1:?$USAGE}"
+case "${2:-}" in
+  "") ROLE=user ;;
+  --admin) ROLE=admin ;;
+  *) echo "$USAGE" >&2; exit 2 ;;
+esac
+
+# Compose reads docker-compose.yml and .env from the must-fix folder, this script's parent.
+
+cd "$(dirname "$0")/.."
+exec docker compose exec mcp python3 /app/users.py add "$EMAIL" --role "$ROLE"

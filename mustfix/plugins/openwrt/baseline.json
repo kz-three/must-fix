@@ -1,0 +1,1655 @@
+{
+ "distro": "openwrt",
+ "lines": [
+  "^(?P<name>\\S+)-(?P<version>\\d\\S*)\\s+\\S+\\s+\\{(?:[^}\\s]*/)?(?P<source>[^}/\\s]+)\\}.*\\[installed"
+ ],
+ "list_command": "apk list -I",
+ "merge": "prefer",
+ "os": [
+  "openwrt"
+ ],
+ "refreshed": "2026-12-08T21:51:38+00:00",
+ "runs": {
+  "openwrt/openwrt package/": {
+   "at": "2026-12-08T21:51:32+00:00",
+   "packages": {
+    "adb": [
+     "cpe:2.3:a:google:android_debug_bridge"
+    ],
+    "at91bootstrap": [
+     "cpe:2.3:a:linux4sam:at91bootstrap"
+    ],
+    "audit": [
+     "cpe:2.3:a:linux_audit_project:linux_audit"
+    ],
+    "binutils": [
+     "cpe:2.3:a:gnu:binutils"
+    ],
+    "bsdiff": [
+     "cpe:2.3:a:daemonology:bsdiff"
+    ],
+    "busybox": [
+     "cpe:2.3:a:busybox:busybox"
+    ],
+    "bzip2": [
+     "cpe:2.3:a:bzip:bzip2"
+    ],
+    "checkpolicy": [
+     "cpe:2.3:a:selinuxproject:checkpolicy"
+    ],
+    "dnsmasq": [
+     "cpe:2.3:a:thekelleys:dnsmasq"
+    ],
+    "dropbear": [
+     "cpe:2.3:a:dropbear_ssh_project:dropbear_ssh"
+    ],
+    "dtc": [
+     "cpe:2.3:a:dtc_project:dtc"
+    ],
+    "e2fsprogs": [
+     "cpe:2.3:a:e2fsprogs_project:e2fsprogs"
+    ],
+    "ebtables": [
+     "cpe:2.3:a:netfilter:ebtables"
+    ],
+    "elfutils": [
+     "cpe:2.3:a:elfutils_project:elfutils"
+    ],
+    "ethtool": [
+     "cpe:2.3:a:kernel:ethtool"
+    ],
+    "f2fs-tools": [
+     "cpe:2.3:a:f2fs-tools_project:f2fs-tools"
+    ],
+    "gdb": [
+     "cpe:2.3:a:gnu:gdb"
+    ],
+    "gettext-full": [
+     "cpe:2.3:a:gnu:gettext"
+    ],
+    "gmp": [
+     "cpe:2.3:a:gmplib:gmp"
+    ],
+    "gnulib-l10n": [
+     "cpe:2.3:a:gnu:gnulib-l10n"
+    ],
+    "grub2": [
+     "cpe:2.3:a:gnu:grub2"
+    ],
+    "hostapd": [
+     "cpe:2.3:a:w1.fi:hostapd"
+    ],
+    "intel-microcode": [
+     "cpe:2.3:a:intel:microcode"
+    ],
+    "iproute2": [
+     "cpe:2.3:a:iproute2_project:iproute2"
+    ],
+    "ipset": [
+     "cpe:2.3:a:netfilter:ipset"
+    ],
+    "iptables": [
+     "cpe:2.3:a:netfilter:iptables"
+    ],
+    "iucode-tool": [
+     "cpe:2.3:a:iucode-tool_project:iucode-tool"
+    ],
+    "iw": [
+     "cpe:2.3:a:kernel:iw"
+    ],
+    "jansson": [
+     "cpe:2.3:a:jansson_project:jansson"
+    ],
+    "kexec-tools": [
+     "cpe:2.3:a:kernel:kexec-tools"
+    ],
+    "libbpf": [
+     "cpe:2.3:a:libbpf_project:libbpf"
+    ],
+    "libbsd": [
+     "cpe:2.3:a:freedesktop:libbsd"
+    ],
+    "libcap": [
+     "cpe:2.3:a:libcap_project:libcap"
+    ],
+    "libevent2": [
+     "cpe:2.3:a:libevent_project:libevent"
+    ],
+    "libjson-c": [
+     "cpe:2.3:a:json-c:json-c"
+    ],
+    "libmnl": [
+     "cpe:2.3:a:netfilter:libmnl"
+    ],
+    "libnetfilter-conntrack": [
+     "cpe:2.3:a:netfilter:libnetfilter_conntrack"
+    ],
+    "libnfnetlink": [
+     "cpe:2.3:a:netfilter:libnfnetlink"
+    ],
+    "libnftnl": [
+     "cpe:2.3:a:netfilter:libnftnl"
+    ],
+    "libnl": [
+     "cpe:2.3:a:libnl_project:libnl"
+    ],
+    "libpcap": [
+     "cpe:2.3:a:tcpdump:libpcap"
+    ],
+    "libselinux": [
+     "cpe:2.3:a:selinuxproject:libselinux"
+    ],
+    "libsemanage": [
+     "cpe:2.3:a:selinuxproject:libsemanage"
+    ],
+    "libsepol": [
+     "cpe:2.3:a:selinuxproject:libsepol"
+    ],
+    "libtool": [
+     "cpe:2.3:a:gnu:libtool"
+    ],
+    "libunistring": [
+     "cpe:2.3:a:gnu:libunistring"
+    ],
+    "libunwind": [
+     "cpe:2.3:a:libunwind_project:libunwind"
+    ],
+    "libusb": [
+     "cpe:2.3:a:libusb:libusb"
+    ],
+    "libxml2": [
+     "cpe:2.3:a:xmlsoft:libxml2"
+    ],
+    "linux": [
+     "cpe:2.3:o:linux:linux_kernel"
+    ],
+    "linux-atm": [
+     "cpe:2.3:a:linux-atm:linux-atm"
+    ],
+    "lldpd": [
+     "cpe:2.3:a:lldpd_project:lldpd"
+    ],
+    "lua": [
+     "cpe:2.3:a:lua:lua"
+    ],
+    "lua5.3": [
+     "cpe:2.3:a:lua:lua"
+    ],
+    "mbedtls": [
+     "cpe:2.3:a:arm:mbed_tls"
+    ],
+    "mdadm": [
+     "cpe:2.3:a:mdadm_project:mdadm"
+    ],
+    "mpfr": [
+     "cpe:2.3:a:mpfr:gnu_mpfr"
+    ],
+    "mtd-utils": [
+     "cpe:2.3:a:mtd-utils_project:mtd-utils"
+    ],
+    "ncurses": [
+     "cpe:2.3:a:gnu:ncurses"
+    ],
+    "nettle": [
+     "cpe:2.3:a:nettle_project:nettle"
+    ],
+    "nilfs-utils": [
+     "cpe:2.3:a:nilf:nilfs"
+    ],
+    "openssl": [
+     "cpe:2.3:a:openssl:openssl"
+    ],
+    "pcre2": [
+     "cpe:2.3:a:pcre:pcre2"
+    ],
+    "policycoreutils": [
+     "cpe:2.3:a:selinuxproject:policycoreutils"
+    ],
+    "popt": [
+     "cpe:2.3:a:popt_project:popt"
+    ],
+    "ppp": [
+     "cpe:2.3:a:point-to-point_protocol_project:point-to-point_protocol"
+    ],
+    "readline": [
+     "cpe:2.3:a:gnu:readline"
+    ],
+    "refpolicy": [
+     "cpe:2.3:a:tresys:refpolicy"
+    ],
+    "selinux-policy": [
+     "cpe:2.3:a:defensec:selinux-policy"
+    ],
+    "strace": [
+     "cpe:2.3:a:strace_project:strace"
+    ],
+    "sysfsutils": [
+     "cpe:2.3:a:sysfsutils_project:sysfsutils"
+    ],
+    "tcpdump": [
+     "cpe:2.3:a:tcpdump:tcpdump"
+    ],
+    "util-linux": [
+     "cpe:2.3:a:kernel:util-linux"
+    ],
+    "valgrind": [
+     "cpe:2.3:a:valgrind:valgrind"
+    ],
+    "wireless-tools": [
+     "cpe:2.3:a:wireless_tools_project:wireless_tools"
+    ],
+    "wolfssl": [
+     "cpe:2.3:a:wolfssl:wolfssl"
+    ],
+    "zlib": [
+     "cpe:2.3:a:zlib:zlib"
+    ]
+   },
+   "release": "25.12"
+  },
+  "openwrt/packages": {
+   "at": "2026-12-08T21:51:37+00:00",
+   "packages": {
+    "aardvark-dns": [
+     "cpe:2.3:a:containers:aardvark-dns"
+    ],
+    "abseil-cpp": [
+     "cpe:2.3:a:abseil:common_libraries"
+    ],
+    "acl": [
+     "cpe:2.3:a:acl_project:acl"
+    ],
+    "acpid": [
+     "cpe:2.3:a:tedfelix:acpid"
+    ],
+    "adblock-fast": [
+     "cpe:2.3:a:mossdef:adblock-fast"
+    ],
+    "adguardhome": [
+     "cpe:2.3:a:adguard:adguardhome"
+    ],
+    "aircrack-ng": [
+     "cpe:2.3:a:aircrack-ng:aircrack-ng"
+    ],
+    "alpine": [
+     "cpe:2.3:a:alpine_project:alpine"
+    ],
+    "apache": [
+     "cpe:2.3:a:apache:http_server"
+    ],
+    "apcupsd": [
+     "cpe:2.3:a:apc:apcupsd"
+    ],
+    "apr": [
+     "cpe:2.3:a:apache:portable_runtime"
+    ],
+    "apr-util": [
+     "cpe:2.3:a:apache:apr-util"
+    ],
+    "aria2": [
+     "cpe:2.3:a:aria2_project:aria2"
+    ],
+    "atftp": [
+     "cpe:2.3:a:atftp_project:atftp"
+    ],
+    "atop": [
+     "cpe:2.3:a:atop_project:atop"
+    ],
+    "attr": [
+     "cpe:2.3:a:attr_project:attr"
+    ],
+    "augeas": [
+     "cpe:2.3:a:augeas:augeas"
+    ],
+    "automake": [
+     "cpe:2.3:a:gnu:automake"
+    ],
+    "avahi": [
+     "cpe:2.3:a:avahi:avahi"
+    ],
+    "bash": [
+     "cpe:2.3:a:gnu:bash"
+    ],
+    "bc": [
+     "cpe:2.3:a:gnu:bc"
+    ],
+    "beanstalkd": [
+     "cpe:2.3:a:wildbit:beanstalkd"
+    ],
+    "bind": [
+     "cpe:2.3:a:isc:bind"
+    ],
+    "bison": [
+     "cpe:2.3:a:gnu:bison"
+    ],
+    "bitlbee": [
+     "cpe:2.3:a:bitlbee:bitlbee"
+    ],
+    "bluez": [
+     "cpe:2.3:a:bluez:bluez"
+    ],
+    "bogofilter": [
+     "cpe:2.3:a:bogofilter:bogofilter"
+    ],
+    "boinc": [
+     "cpe:2.3:a:universityofcalifornia:boinc_client"
+    ],
+    "boinc-wrapper": [
+     "cpe:2.3:a:boinc-wrapper:boinc-wrapper"
+    ],
+    "boost": [
+     "cpe:2.3:a:boost:boost"
+    ],
+    "bridge-utils": [
+     "cpe:2.3:a:kernel:bridge-utils"
+    ],
+    "bwm-ng": [
+     "cpe:2.3:a:bwm-ng_project:bwm-ng"
+    ],
+    "c-ares": [
+     "cpe:2.3:a:c-ares_project:c-ares"
+    ],
+    "cereal": [
+     "cpe:2.3:a:usc:cereal"
+    ],
+    "chrony": [
+     "cpe:2.3:a:tuxfamily:chrony"
+    ],
+    "cifs-utils": [
+     "cpe:2.3:a:samba:cifs-utils"
+    ],
+    "cjson": [
+     "cpe:2.3:a:davegamble:cjson"
+    ],
+    "clamav": [
+     "cpe:2.3:a:clamav:clamav"
+    ],
+    "collectd": [
+     "cpe:2.3:a:collectd:collectd"
+    ],
+    "confuse": [
+     "cpe:2.3:a:libconfuse_project:libconfuse"
+    ],
+    "conntrack-tools": [
+     "cpe:2.3:a:netfilter:conntrack-tools"
+    ],
+    "containerd": [
+     "cpe:2.3:a:linuxfoundation:containerd"
+    ],
+    "coreutils": [
+     "cpe:2.3:a:gnu:coreutils"
+    ],
+    "crun": [
+     "cpe:2.3:a:crun_project:crun"
+    ],
+    "cryptsetup": [
+     "cpe:2.3:a:cryptsetup_project:cryptsetup"
+    ],
+    "curl": [
+     "cpe:2.3:a:haxx:libcurl"
+    ],
+    "cyrus-sasl": [
+     "cpe:2.3:a:cmu:cyrus-sasl"
+    ],
+    "davfs2": [
+     "cpe:2.3:a:davfs2:davfs2"
+    ],
+    "davici": [
+     "cpe:2.3:a:strongswan:davici"
+    ],
+    "dbus": [
+     "cpe:2.3:a:freedesktop:dbus"
+    ],
+    "dhcpcd": [
+     "cpe:2.3:a:roy_marples:dhcpcd"
+    ],
+    "diffutils": [
+     "cpe:2.3:a:gnu:diffutils"
+    ],
+    "django": [
+     "cpe:2.3:a:djangoproject:django"
+    ],
+    "django-restframework": [
+     "cpe:2.3:a:django-rest-framework:django_rest_framework"
+    ],
+    "dnsdist": [
+     "cpe:2.3:a:powerdns:dnsdist"
+    ],
+    "dockerd": [
+     "cpe:2.3:a:mobyproject:moby"
+    ],
+    "domoticz": [
+     "cpe:2.3:a:domoticz:domoticz"
+    ],
+    "dosfstools": [
+     "cpe:2.3:a:dosfstools_project:dosfstools"
+    ],
+    "dovecot": [
+     "cpe:2.3:a:dovecot:dovecot"
+    ],
+    "ecdsautils": [
+     "cpe:2.3:a:ecdsautils_project:ecdsautils"
+    ],
+    "erlang": [
+     "cpe:2.3:a:erlang:erlang"
+    ],
+    "exfatprogs": [
+     "cpe:2.3:a:namjaejeon:exfatprogs"
+    ],
+    "exim": [
+     "cpe:2.3:a:exim:exim"
+    ],
+    "expat": [
+     "cpe:2.3:a:libexpat_project:libexpat"
+    ],
+    "faad2": [
+     "cpe:2.3:a:audiocoding:freeware_advanced_audio_decoder_2"
+    ],
+    "fail2ban": [
+     "cpe:2.3:a:fail2ban:fail2ban"
+    ],
+    "fastd": [
+     "cpe:2.3:a:fastd_project:fastd"
+    ],
+    "ffmpeg": [
+     "cpe:2.3:a:ffmpeg:ffmpeg"
+    ],
+    "file": [
+     "cpe:2.3:a:file_project:file"
+    ],
+    "findutils": [
+     "cpe:2.3:a:gnu:findutils"
+    ],
+    "fish": [
+     "cpe:2.3:a:fishshell:fish"
+    ],
+    "flac": [
+     "cpe:2.3:a:flac_project:flac"
+    ],
+    "flask": [
+     "cpe:2.3:a:palletsprojects:flask"
+    ],
+    "flex": [
+     "cpe:2.3:a:flex_project:flex"
+    ],
+    "fontconfig": [
+     "cpe:2.3:a:fontconfig_project:fontconfig"
+    ],
+    "freeradius3": [
+     "cpe:2.3:a:freeradius:freeradius"
+    ],
+    "freetype": [
+     "cpe:2.3:a:freetype:freetype"
+    ],
+    "frr": [
+     "cpe:2.3:a:ffrouting:ffrouting"
+    ],
+    "fscrypt": [
+     "cpe:2.3:a:google:fscrypt"
+    ],
+    "fuse": [
+     "cpe:2.3:a:fuse_project:fuse"
+    ],
+    "fuse3": [
+     "cpe:2.3:a:fuse_project:fuse"
+    ],
+    "fwknop": [
+     "cpe:2.3:a:cipherdyne:fwknop"
+    ],
+    "fwupd": [
+     "cpe:2.3:a:fwupd:fwupd"
+    ],
+    "gcc": [
+     "cpe:2.3:a:gnu:gcc"
+    ],
+    "giflib": [
+     "cpe:2.3:a:giflib_project:giflib"
+    ],
+    "git": [
+     "cpe:2.3:a:git-scm:git"
+    ],
+    "gitolite": [
+     "cpe:2.3:a:sitaram_chamarty:gitolite"
+    ],
+    "glib-networking": [
+     "cpe:2.3:a:gnome:glib-networking"
+    ],
+    "glib2": [
+     "cpe:2.3:a:gnome:glib"
+    ],
+    "gnunet": [
+     "cpe:2.3:a:gnunet:gnunet"
+    ],
+    "gnupg": [
+     "cpe:2.3:a:gnupg:gnupg"
+    ],
+    "gnupg2": [
+     "cpe:2.3:a:gnupg:gnupg"
+    ],
+    "gnuplot": [
+     "cpe:2.3:a:gnuplot:gnuplot"
+    ],
+    "gnutls": [
+     "cpe:2.3:a:gnu:gnutls"
+    ],
+    "go2rtc": [
+     "cpe:2.3:a:alexxit:go2rtc"
+    ],
+    "golang-bootstrap": [
+     "cpe:2.3:a:golang:go"
+    ],
+    "golang1.26": [
+     "cpe:2.3:a:golang:go"
+    ],
+    "golang1.27": [
+     "cpe:2.3:a:golang:go"
+    ],
+    "gpgme": [
+     "cpe:2.3:a:gnu:gpgme"
+    ],
+    "gpsd": [
+     "cpe:2.3:a:gpsd_project:gpsd"
+    ],
+    "graphicsmagick": [
+     "cpe:2.3:a:graphicsmagick:graphicsmagick"
+    ],
+    "grep": [
+     "cpe:2.3:a:gnu:grep"
+    ],
+    "gst1-plugins-bad": [
+     "cpe:2.3:a:freedesktop:gst-plugins-bad"
+    ],
+    "gst1-plugins-base": [
+     "cpe:2.3:a:gstreamer:gst-plugins-base"
+    ],
+    "gst1-plugins-good": [
+     "cpe:2.3:a:gstreamer:good_plug-ins"
+    ],
+    "gstreamer1": [
+     "cpe:2.3:a:gstreamer_project:gstreamer"
+    ],
+    "gzip": [
+     "cpe:2.3:a:gnu:gzip"
+    ],
+    "haproxy": [
+     "cpe:2.3:a:haproxy:haproxy"
+    ],
+    "haserl": [
+     "cpe:2.3:a:haserl_project:haserl"
+    ],
+    "hiredis": [
+     "cpe:2.3:a:redis:hiredis"
+    ],
+    "hplip": [
+     "cpe:2.3:a:hp:linux_imaging_and_printing_project"
+    ],
+    "hs20": [
+     "cpe:2.3:a:w1.fi:hostapd"
+    ],
+    "htop": [
+     "cpe:2.3:a:htop:htop"
+    ],
+    "https-dns-proxy": [
+     "cpe:2.3:a:mossdef:https-dns-proxy"
+    ],
+    "i2c-tools": [
+     "cpe:2.3:a:i2c-tools_project:i2c-tools"
+    ],
+    "i2pd": [
+     "cpe:2.3:a:i2pd:i2pd"
+    ],
+    "icecast": [
+     "cpe:2.3:a:icecast:icecast"
+    ],
+    "icu": [
+     "cpe:2.3:a:icu-project:international_components_for_unicode"
+    ],
+    "ideviceinstaller": [
+     "cpe:2.3:a:libimobiledevice:ideviceinstaller"
+    ],
+    "ifuse": [
+     "cpe:2.3:a:libimobiledevice:ifuse"
+    ],
+    "imagemagick": [
+     "cpe:2.3:a:imagemagick:imagemagick"
+    ],
+    "iniparser": [
+     "cpe:2.3:a:iniparser:iniparser"
+    ],
+    "iodine": [
+     "cpe:2.3:a:kryo:iodine"
+    ],
+    "iotop": [
+     "cpe:2.3:a:iotop:iotop"
+    ],
+    "iperf": [
+     "cpe:2.3:a:iperf_project:iperf"
+    ],
+    "iperf3": [
+     "cpe:2.3:a:es:iperf3"
+    ],
+    "ipmitool": [
+     "cpe:2.3:a:ipmitool_project:ipmitool"
+    ],
+    "iputils": [
+     "cpe:2.3:a:iputils:iputils"
+    ],
+    "irssi": [
+     "cpe:2.3:a:irssi:irssi"
+    ],
+    "isc-dhcp": [
+     "cpe:2.3:a:isc:dhcp"
+    ],
+    "joe": [
+     "cpe:2.3:a:joseph_allen:joe"
+    ],
+    "jq": [
+     "cpe:2.3:a:jqlang:jq"
+    ],
+    "jsoncpp": [
+     "cpe:2.3:a:jsoncpp_project:jsoncpp"
+    ],
+    "keepalived": [
+     "cpe:2.3:a:keepalived:keepalived"
+    ],
+    "keyutils": [
+     "cpe:2.3:a:keyutils_project:keyutils"
+    ],
+    "kmod": [
+     "cpe:2.3:a:kernel:kmod"
+    ],
+    "knot": [
+     "cpe:2.3:a:knot-dns:knot_dns"
+    ],
+    "knot-resolver": [
+     "cpe:2.3:a:nic:knot_resolver"
+    ],
+    "krb5": [
+     "cpe:2.3:a:mit:kerberos_5"
+    ],
+    "lame": [
+     "cpe:2.3:a:lame_project:lame"
+    ],
+    "lcdproc": [
+     "cpe:2.3:a:lcdproc:lcdproc"
+    ],
+    "ldns": [
+     "cpe:2.3:a:nlnetlabs:ldns"
+    ],
+    "leptonica": [
+     "cpe:2.3:a:leptonica:leptonica"
+    ],
+    "less": [
+     "cpe:2.3:a:gnu:less"
+    ],
+    "lftp": [
+     "cpe:2.3:a:lftp_project:lftp"
+    ],
+    "libaio": [
+     "cpe:2.3:a:libaio_project:libaio"
+    ],
+    "libao": [
+     "cpe:2.3:a:xiph:libao"
+    ],
+    "libarchive": [
+     "cpe:2.3:a:libarchive:libarchive"
+    ],
+    "libcap-ng": [
+     "cpe:2.3:a:libcap-ng_project:libcap-ng"
+    ],
+    "libcgroup": [
+     "cpe:2.3:a:libcgroup_project:libcgroup"
+    ],
+    "libcoap": [
+     "cpe:2.3:a:libcoap:libcoap"
+    ],
+    "libcups": [
+     "cpe:2.3:a:apple:cups"
+    ],
+    "libcurl-gnutls": [
+     "cpe:2.3:a:haxx:libcurl"
+    ],
+    "libdaemon": [
+     "cpe:2.3:a:libdaemon_project:libdaemon"
+    ],
+    "libestr": [
+     "cpe:2.3:a:adiscon:libestr"
+    ],
+    "libexif": [
+     "cpe:2.3:a:libexif:libexif"
+    ],
+    "libfastjson": [
+     "cpe:2.3:a:rsyslog:libfastjson"
+    ],
+    "libffi": [
+     "cpe:2.3:a:libffi_project:libffi"
+    ],
+    "libfmt": [
+     "cpe:2.3:a:fmt:fmt"
+    ],
+    "libgcrypt": [
+     "cpe:2.3:a:gnupg:libgcrypt"
+    ],
+    "libgd": [
+     "cpe:2.3:a:libgd:libgd"
+    ],
+    "libgee": [
+     "cpe:2.3:a:gnome:libgee"
+    ],
+    "libgpg-error": [
+     "cpe:2.3:a:gnupg:libgpg-error"
+    ],
+    "libical": [
+     "cpe:2.3:a:libical_project:libical"
+    ],
+    "libid3tag": [
+     "cpe:2.3:a:media-libs:libid3tag"
+    ],
+    "libideviceactivation": [
+     "cpe:2.3:a:libimobiledevice:libideviceactivation"
+    ],
+    "libidn": [
+     "cpe:2.3:a:gnu:libidn"
+    ],
+    "libidn2": [
+     "cpe:2.3:a:gnu:libidn2"
+    ],
+    "libinput": [
+     "cpe:2.3:a:freedesktop:libinput"
+    ],
+    "libjpeg-turbo": [
+     "cpe:2.3:a:libjpeg-turbo:libjpeg-turbo"
+    ],
+    "libksba": [
+     "cpe:2.3:a:gnupg:libksba"
+    ],
+    "liblz4": [
+     "cpe:2.3:a:lz4_project:lz4"
+    ],
+    "libmad": [
+     "cpe:2.3:a:underbit:mad_libmad"
+    ],
+    "libmariadb": [
+     "cpe:2.3:a:mariadb:mariadb"
+    ],
+    "libmaxminddb": [
+     "cpe:2.3:a:maxmind:libmaxminddb"
+    ],
+    "libmbim": [
+     "cpe:2.3:a:freedesktop:libmbim"
+    ],
+    "libmicrohttpd": [
+     "cpe:2.3:a:gnu:libmicrohttpd"
+    ],
+    "libmms": [
+     "cpe:2.3:a:libmms_project:libmms"
+    ],
+    "libmodbus": [
+     "cpe:2.3:a:libmodbus:libmodbus"
+    ],
+    "libndp": [
+     "cpe:2.3:a:libndp:libndp"
+    ],
+    "libnet-1.2.x": [
+     "cpe:2.3:a:libnet_project:libnet"
+    ],
+    "libnetfilter-cthelper": [
+     "cpe:2.3:a:netfilter:libnetfilter_cthelper"
+    ],
+    "libnetfilter-cttimeout": [
+     "cpe:2.3:a:netfilter:libnetfilter_cttimeout"
+    ],
+    "libnetfilter-queue": [
+     "cpe:2.3:a:netfilter:libnetfilter_queue"
+    ],
+    "libopen62541": [
+     "cpe:2.3:a:open62541:open62541"
+    ],
+    "liboping": [
+     "cpe:2.3:a:noping:liboping"
+    ],
+    "libpam": [
+     "cpe:2.3:a:linux-pam:linux-pam"
+    ],
+    "libplist": [
+     "cpe:2.3:a:libimobiledevice:libplist"
+    ],
+    "libpng": [
+     "cpe:2.3:a:libpng:libpng"
+    ],
+    "libqmi": [
+     "cpe:2.3:a:libqmi_project:libqmi"
+    ],
+    "libreswan": [
+     "cpe:2.3:a:libreswan:libreswan"
+    ],
+    "libsamplerate": [
+     "cpe:2.3:a:libsamplerate_project:libsamplerate"
+    ],
+    "libseccomp": [
+     "cpe:2.3:a:libseccomp_project:libseccomp"
+    ],
+    "libshout": [
+     "cpe:2.3:a:libshout:libshout"
+    ],
+    "libslirp": [
+     "cpe:2.3:a:libslirp_project:libslirp"
+    ],
+    "libsndfile": [
+     "cpe:2.3:a:libsndfile_project:libsndfile"
+    ],
+    "libsoup3": [
+     "cpe:2.3:a:gnome:libsoup"
+    ],
+    "libsoxr": [
+     "cpe:2.3:a:sox:sox"
+    ],
+    "libssh": [
+     "cpe:2.3:a:libssh:libssh"
+    ],
+    "libssh2": [
+     "cpe:2.3:a:libssh2:libssh2"
+    ],
+    "libtasn1": [
+     "cpe:2.3:a:gnu:libtasn1"
+    ],
+    "libtirpc": [
+     "cpe:2.3:a:libtirpc_project:libtirpc"
+    ],
+    "libtool-bin": [
+     "cpe:2.3:a:gnu:libtool"
+    ],
+    "libupnp": [
+     "cpe:2.3:a:pupnp_project:pupnp"
+    ],
+    "libusbmuxd": [
+     "cpe:2.3:a:libimobiledevice:libusbmuxd"
+    ],
+    "libuv": [
+     "cpe:2.3:a:libuv:libuv"
+    ],
+    "libvorbis": [
+     "cpe:2.3:a:xiph.org:libvorbis"
+    ],
+    "libvpx": [
+     "cpe:2.3:a:webmproject:libvpx"
+    ],
+    "libxslt": [
+     "cpe:2.3:a:xmlsoft:libxslt"
+    ],
+    "libyaml-cpp": [
+     "cpe:2.3:a:yaml-cpp_project:yaml-cpp"
+    ],
+    "libyang": [
+     "cpe:2.3:a:cesnet:libyang"
+    ],
+    "libzip": [
+     "cpe:2.3:a:libzip:libzip"
+    ],
+    "lighttpd": [
+     "cpe:2.3:a:lighttpd:lighttpd"
+    ],
+    "linuxptp": [
+     "cpe:2.3:a:linuxptp_project:linuxptp"
+    ],
+    "lm-sensors": [
+     "cpe:2.3:a:lm_sensors:lm_sensors"
+    ],
+    "logrotate": [
+     "cpe:2.3:a:logrotate_project:logrotate"
+    ],
+    "lrzsz": [
+     "cpe:2.3:a:lrzsz_project:lrzsz"
+    ],
+    "lsof": [
+     "cpe:2.3:a:lsof_project:lsof"
+    ],
+    "lttng-ust": [
+     "cpe:2.3:a:lttng:ust"
+    ],
+    "lua5.4": [
+     "cpe:2.3:a:lua:lua"
+    ],
+    "luaexpat": [
+     "cpe:2.3:a:matthewwild:luaexpat"
+    ],
+    "luajit": [
+     "cpe:2.3:a:luajit:luajit"
+    ],
+    "lvm2": [
+     "cpe:2.3:a:heinz_mauelshagen:lvm2"
+    ],
+    "lxc": [
+     "cpe:2.3:a:linuxcontainers:lxc"
+    ],
+    "lynx": [
+     "cpe:2.3:a:lynx:lynx"
+    ],
+    "lzo": [
+     "cpe:2.3:a:oberhumer:lzo"
+    ],
+    "m4": [
+     "cpe:2.3:a:gnu:m4"
+    ],
+    "make": [
+     "cpe:2.3:a:gnu:make"
+    ],
+    "mariadb": [
+     "cpe:2.3:a:mariadb:mariadb"
+    ],
+    "mc": [
+     "cpe:2.3:a:midnight_commander:midnight_commander"
+    ],
+    "mdnsresponder": [
+     "cpe:2.3:a:apple:mdnsresponder"
+    ],
+    "memcached": [
+     "cpe:2.3:a:memcachedb:memcached"
+    ],
+    "micropython": [
+     "cpe:2.3:a:micropython:micropython"
+    ],
+    "mini_snmpd": [
+     "cpe:2.3:a:minisnmpd_project:minisnmpd"
+    ],
+    "minicom": [
+     "cpe:2.3:a:minicom:minicom"
+    ],
+    "minidlna": [
+     "cpe:2.3:a:readymedia_project:readymedia"
+    ],
+    "miniupnpc": [
+     "cpe:2.3:a:miniupnp_project:miniupnpc"
+    ],
+    "miniupnpd": [
+     "cpe:2.3:a:miniupnp_project:miniupnpd"
+    ],
+    "minizip": [
+     "cpe:2.3:a:zlib-ng:minizip-ng"
+    ],
+    "monit": [
+     "cpe:2.3:a:tildeslash:monit"
+    ],
+    "mosquitto": [
+     "cpe:2.3:a:eclipse:mosquitto"
+    ],
+    "motion": [
+     "cpe:2.3:a:motion_project:motion"
+    ],
+    "mpg123": [
+     "cpe:2.3:a:mpg123:mpg123"
+    ],
+    "msmtp": [
+     "cpe:2.3:a:marlam:msmtp"
+    ],
+    "mtr": [
+     "cpe:2.3:a:matt_kimball_and_roger_wolff:mtr"
+    ],
+    "mutt": [
+     "cpe:2.3:a:mutt:mutt"
+    ],
+    "nano": [
+     "cpe:2.3:a:gnu:nano"
+    ],
+    "nasm": [
+     "cpe:2.3:a:nasm:netwide_assembler"
+    ],
+    "nbd": [
+     "cpe:2.3:a:network_block_device_project:network_block_device"
+    ],
+    "nebula": [
+     "cpe:2.3:a:slack:nebula"
+    ],
+    "neon": [
+     "cpe:2.3:a:webdav:neon"
+    ],
+    "net-snmp": [
+     "cpe:2.3:a:net-snmp:net-snmp"
+    ],
+    "net-tools": [
+     "cpe:2.3:a:net-tools_project:net-tools"
+    ],
+    "netatalk": [
+     "cpe:2.3:a:netatalk:netatalk"
+    ],
+    "netcat": [
+     "cpe:2.3:a:netcat:netcat"
+    ],
+    "netdata": [
+     "cpe:2.3:a:my-netdata:netdata"
+    ],
+    "netperf": [
+     "cpe:2.3:a:netperf:netperf"
+    ],
+    "newt": [
+     "cpe:2.3:a:fedorahosted:newt"
+    ],
+    "nfdump": [
+     "cpe:2.3:a:nfdump_project:nfdump"
+    ],
+    "nfs-kernel-server": [
+     "cpe:2.3:a:nfs_project:nfs-utils"
+    ],
+    "nghttp2": [
+     "cpe:2.3:a:nghttp2:nghttp2"
+    ],
+    "nginx": [
+     "cpe:2.3:a:f5:nginx_open_source"
+    ],
+    "ngircd": [
+     "cpe:2.3:a:ngircd:ngircd"
+    ],
+    "nlohmannjson": [
+     "cpe:2.3:a:json-for-modern-cpp_project:json-for-modern-cpp"
+    ],
+    "nmap": [
+     "cpe:2.3:a:nmap:nmap"
+    ],
+    "node": [
+     "cpe:2.3:a:nodejs:node.js"
+    ],
+    "nsd": [
+     "cpe:2.3:a:nlnetlabs:name_server_daemon"
+    ],
+    "nspr": [
+     "cpe:2.3:a:mozilla:netscape_portable_runtime"
+    ],
+    "nss": [
+     "cpe:2.3:a:mozilla:network_security_services"
+    ],
+    "ntfs-3g": [
+     "cpe:2.3:a:tuxera:ntfs-3g"
+    ],
+    "ntpd": [
+     "cpe:2.3:a:ntp:ntp"
+    ],
+    "numpy": [
+     "cpe:2.3:a:numpy:numpy"
+    ],
+    "oath-toolkit": [
+     "cpe:2.3:a:nongnu:oath_toolkit"
+    ],
+    "oniguruma": [
+     "cpe:2.3:a:oniguruma_project:oniguruma"
+    ],
+    "open-iscsi": [
+     "cpe:2.3:a:open-iscsi_project:open-iscsi"
+    ],
+    "open-vm-tools": [
+     "cpe:2.3:a:vmware:open-vm-tools"
+    ],
+    "openblas": [
+     "cpe:2.3:a:openblas_project:openblas"
+    ],
+    "openconnect": [
+     "cpe:2.3:a:infradead:openconnect"
+    ],
+    "openldap": [
+     "cpe:2.3:a:openldap:openldap"
+    ],
+    "openobex": [
+     "cpe:2.3:a:openobex:openobex"
+    ],
+    "openocd": [
+     "cpe:2.3:a:openocd:open_on-chip_debugger"
+    ],
+    "openpgm": [
+     "cpe:2.3:a:openpgm:openpgm"
+    ],
+    "opensc": [
+     "cpe:2.3:a:opensc_project:opensc"
+    ],
+    "openssh": [
+     "cpe:2.3:a:openbsd:openssh"
+    ],
+    "openvpn": [
+     "cpe:2.3:a:openvpn:openvpn"
+    ],
+    "openvswitch": [
+     "cpe:2.3:a:openvswitch:openvswitch"
+    ],
+    "opus": [
+     "cpe:2.3:a:opus-codec:opus"
+    ],
+    "opusfile": [
+     "cpe:2.3:a:xiph:opusfile"
+    ],
+    "ovn": [
+     "cpe:2.3:a:openvswitch:openvswitch"
+    ],
+    "owfs": [
+     "cpe:2.3:a:owfs:owfs"
+    ],
+    "p11-kit": [
+     "cpe:2.3:a:p11-kit_project:p11-kit"
+    ],
+    "parted": [
+     "cpe:2.3:a:parted_project:parted"
+    ],
+    "patch": [
+     "cpe:2.3:a:gnu:patch"
+    ],
+    "pax-utils": [
+     "cpe:2.3:a:gentoo:pax-utils"
+    ],
+    "pcsc-lite": [
+     "cpe:2.3:a:muscle:pcsc-lite"
+    ],
+    "pdns": [
+     "cpe:2.3:a:powerdns:authoritative"
+    ],
+    "pdns-recursor": [
+     "cpe:2.3:a:powerdns:recursor"
+    ],
+    "perl": [
+     "cpe:2.3:a:perl:perl"
+    ],
+    "perl-mail-spamassassin": [
+     "cpe:2.3:a:apache:spamassassin"
+    ],
+    "php8": [
+     "cpe:2.3:a:php:php"
+    ],
+    "php8-pecl-imagick": [
+     "cpe:2.3:a:php:imagick"
+    ],
+    "picocom": [
+     "cpe:2.3:a:picocom_project:picocom"
+    ],
+    "pigeonhole": [
+     "cpe:2.3:a:dovecot:pigeonhole"
+    ],
+    "pigz": [
+     "cpe:2.3:a:zlib:pigz"
+    ],
+    "pillow": [
+     "cpe:2.3:a:python:pillow"
+    ],
+    "pixman": [
+     "cpe:2.3:a:pixman:pixman"
+    ],
+    "pkgconf": [
+     "cpe:2.3:a:pkgconf:pkgconf"
+    ],
+    "poco": [
+     "cpe:2.3:a:pocoproject:poco"
+    ],
+    "postfix": [
+     "cpe:2.3:a:postfix:postfix"
+    ],
+    "postgresql": [
+     "cpe:2.3:a:postgresql:postgresql"
+    ],
+    "pptpd": [
+     "cpe:2.3:a:poptop:pptp_server"
+    ],
+    "privoxy": [
+     "cpe:2.3:a:privoxy:privoxy"
+    ],
+    "procps-ng": [
+     "cpe:2.3:a:procps-ng_project:procps-ng"
+    ],
+    "procps-ng3": [
+     "cpe:2.3:a:procps-ng_project:procps-ng"
+    ],
+    "prosody": [
+     "cpe:2.3:a:prosody:prosody"
+    ],
+    "protobuf": [
+     "cpe:2.3:a:google:protobuf"
+    ],
+    "protobuf-c": [
+     "cpe:2.3:a:protobuf-c_project:protobuf-c"
+    ],
+    "proxychains-ng": [
+     "cpe:2.3:a:proxychains-ng_project:proxychains-ng"
+    ],
+    "pulseaudio": [
+     "cpe:2.3:a:pulseaudio:pulseaudio"
+    ],
+    "python-certifi": [
+     "cpe:2.3:a:certifi:certifi"
+    ],
+    "python-cryptodome": [
+     "cpe:2.3:a:pycryptodome:pycryptodome"
+    ],
+    "python-cryptodomex": [
+     "cpe:2.3:a:pycryptodome:pycryptodomex"
+    ],
+    "python-cryptography": [
+     "cpe:2.3:a:cryptography.io:cryptography"
+    ],
+    "python-decorator": [
+     "cpe:2.3:a:python:decorator"
+    ],
+    "python-docker": [
+     "cpe:2.3:a:docker:docker-py"
+    ],
+    "python-engineio": [
+     "cpe:2.3:a:python-engineio_project:python-engineio"
+    ],
+    "python-gnupg": [
+     "cpe:2.3:a:python:python-gnupg"
+    ],
+    "python-jinja2": [
+     "cpe:2.3:a:pocoo:jinja2"
+    ],
+    "python-lxml": [
+     "cpe:2.3:a:lxml:lxml"
+    ],
+    "python-mako": [
+     "cpe:2.3:a:sqlalchemy:mako"
+    ],
+    "python-networkx": [
+     "cpe:2.3:a:python:networkx"
+    ],
+    "python-paramiko": [
+     "cpe:2.3:a:paramiko:paramiko"
+    ],
+    "python-pip": [
+     "cpe:2.3:a:pypa:pip"
+    ],
+    "python-psutil": [
+     "cpe:2.3:a:psutil_project:psutil"
+    ],
+    "python-py": [
+     "cpe:2.3:a:pytest:py"
+    ],
+    "python-pyopenssl": [
+     "cpe:2.3:a:pyopenssl_project:pyopenssl"
+    ],
+    "python-requests": [
+     "cpe:2.3:a:python:requests"
+    ],
+    "python-rsa": [
+     "cpe:2.3:a:python-rsa_project:python-rsa"
+    ],
+    "python-ruamel-yaml": [
+     "cpe:2.3:a:ruamel.yaml_project:ruamel.yaml"
+    ],
+    "python-selinux": [
+     "cpe:2.3:a:selinuxproject:libselinux"
+    ],
+    "python-semanage": [
+     "cpe:2.3:a:selinuxproject:libsemanage"
+    ],
+    "python-setuptools": [
+     "cpe:2.3:a:python:setuptools"
+    ],
+    "python-sqlalchemy": [
+     "cpe:2.3:a:sqlalchemy:sqlalchemy"
+    ],
+    "python-sqlparse": [
+     "cpe:2.3:a:sqlparse_project:sqlparse"
+    ],
+    "python-tornado": [
+     "cpe:2.3:a:tornadoweb:tornado"
+    ],
+    "python-twisted": [
+     "cpe:2.3:a:twistedmatrix:twisted"
+    ],
+    "python-urllib3": [
+     "cpe:2.3:a:python:urllib3"
+    ],
+    "python-werkzeug": [
+     "cpe:2.3:a:palletsprojects:werkzeug"
+    ],
+    "python-yaml": [
+     "cpe:2.3:a:pyyaml:pyyaml"
+    ],
+    "python3": [
+     "cpe:2.3:a:python:python"
+    ],
+    "python3-bottle": [
+     "cpe:2.3:a:bottlepy:bottle"
+    ],
+    "qemu": [
+     "cpe:2.3:a:qemu:qemu"
+    ],
+    "quickjs": [
+     "cpe:2.3:a:quickjs_project:quickjs"
+    ],
+    "quota": [
+     "cpe:2.3:a:jan_kara:linux_diskquota"
+    ],
+    "radicale3": [
+     "cpe:2.3:a:radicale:radicale"
+    ],
+    "radsecproxy": [
+     "cpe:2.3:a:uninett:radsecproxy"
+    ],
+    "rclone": [
+     "cpe:2.3:a:rclone:rclone"
+    ],
+    "redis": [
+     "cpe:2.3:a:redis:redis"
+    ],
+    "ripgrep": [
+     "cpe:2.3:a:ripgrep_project:ripgrep"
+    ],
+    "rng-tools": [
+     "cpe:2.3:a:rng-tools_project:rng-tools"
+    ],
+    "rp-pppoe": [
+     "cpe:2.3:a:roaring_penguin:pppoe"
+    ],
+    "rpcbind": [
+     "cpe:2.3:a:rpcbind_project:rpcbind"
+    ],
+    "rsync": [
+     "cpe:2.3:a:samba:rsync"
+    ],
+    "rsyslog": [
+     "cpe:2.3:a:rsyslog:rsyslog"
+    ],
+    "rtl_433": [
+     "cpe:2.3:a:rtl_433_project:rtl_433"
+    ],
+    "ruby": [
+     "cpe:2.3:a:ruby-lang:ruby"
+    ],
+    "runc": [
+     "cpe:2.3:a:linuxfoundation:runc"
+    ],
+    "rust": [
+     "cpe:2.3:a:rust-lang:rust"
+    ],
+    "samba4": [
+     "cpe:2.3:a:samba:samba"
+    ],
+    "sane-backends": [
+     "cpe:2.3:a:sane-backends_project:sane-backends"
+    ],
+    "scapy": [
+     "cpe:2.3:a:scapy:scapy"
+    ],
+    "screen": [
+     "cpe:2.3:a:gnu:screen"
+    ],
+    "sed": [
+     "cpe:2.3:a:gnu:sed"
+    ],
+    "sendmail": [
+     "cpe:2.3:a:sendmail:sendmail"
+    ],
+    "setools": [
+     "cpe:2.3:a:selinuxproject:setools"
+    ],
+    "setserial": [
+     "cpe:2.3:a:setserial_project:setserial"
+    ],
+    "shadow": [
+     "cpe:2.3:a:debian:shadow"
+    ],
+    "smartmontools": [
+     "cpe:2.3:a:smartmontools:smartmontools"
+    ],
+    "snapcast": [
+     "cpe:2.3:a:badaix:snapcast"
+    ],
+    "snort3": [
+     "cpe:2.3:a:snort:snort"
+    ],
+    "socat": [
+     "cpe:2.3:a:dest-unreach:socat"
+    ],
+    "sox_ng": [
+     "cpe:2.3:a:sound_exchange_project:sound_exchange"
+    ],
+    "speex": [
+     "cpe:2.3:a:xiph:speex"
+    ],
+    "spice": [
+     "cpe:2.3:a:spice_project:spice"
+    ],
+    "sqlite3": [
+     "cpe:2.3:a:sqlite:sqlite"
+    ],
+    "squashfs-tools": [
+     "cpe:2.3:a:squashfs-tools_project:squashfs-tools"
+    ],
+    "squid": [
+     "cpe:2.3:a:squid-cache:squid"
+    ],
+    "sslh": [
+     "cpe:2.3:a:sslh_project:sslh"
+    ],
+    "strongswan": [
+     "cpe:2.3:a:strongswan:strongswan"
+    ],
+    "stunnel": [
+     "cpe:2.3:a:stunnel:stunnel"
+    ],
+    "subversion": [
+     "cpe:2.3:a:apache:subversion"
+    ],
+    "sudo": [
+     "cpe:2.3:a:sudo_project:sudo"
+    ],
+    "syncthing": [
+     "cpe:2.3:a:syncthing:syncthing"
+    ],
+    "syslog-ng": [
+     "cpe:2.3:a:oneidentity:syslog-ng"
+    ],
+    "sysstat": [
+     "cpe:2.3:a:sysstat_project:sysstat"
+    ],
+    "taglib": [
+     "cpe:2.3:a:taglib:taglib"
+    ],
+    "tailscale": [
+     "cpe:2.3:a:tailscale:tailscale"
+    ],
+    "tang": [
+     "cpe:2.3:a:tang_project:tang"
+    ],
+    "tar": [
+     "cpe:2.3:a:gnu:tar"
+    ],
+    "tcl": [
+     "cpe:2.3:a:tcl:tcl"
+    ],
+    "tcp_wrappers": [
+     "cpe:2.3:a:libwrap_project:libwrap"
+    ],
+    "tcpreplay": [
+     "cpe:2.3:a:broadcom:tcpreplay"
+    ],
+    "tcsh": [
+     "cpe:2.3:a:tcsh:tcsh"
+    ],
+    "tesseract": [
+     "cpe:2.3:a:tesseract_project:tesseract"
+    ],
+    "tgt": [
+     "cpe:2.3:a:zaal:tgt"
+    ],
+    "tiff": [
+     "cpe:2.3:a:libtiff:libtiff"
+    ],
+    "tinc": [
+     "cpe:2.3:a:tinc-vpn:tinc"
+    ],
+    "tini": [
+     "cpe:2.3:a:tini_project:tini"
+    ],
+    "tinyproxy": [
+     "cpe:2.3:a:tinyproxy_project:tinyproxy"
+    ],
+    "tmate-ssh-server": [
+     "cpe:2.3:a:tmate:tmate-ssh-server"
+    ],
+    "tmux": [
+     "cpe:2.3:a:tmux_project:tmux"
+    ],
+    "tor": [
+     "cpe:2.3:a:torproject:tor"
+    ],
+    "transmission": [
+     "cpe:2.3:a:transmissionbt:transmission"
+    ],
+    "ttyd": [
+     "cpe:2.3:a:ttyd_project:ttyd"
+    ],
+    "unbound": [
+     "cpe:2.3:a:nlnetlabs:unbound"
+    ],
+    "unixodbc": [
+     "cpe:2.3:a:unixodbc:unixodbc"
+    ],
+    "unrar": [
+     "cpe:2.3:a:rarlab:unrar"
+    ],
+    "unzip": [
+     "cpe:2.3:a:info-zip:unzip"
+    ],
+    "usbmuxd": [
+     "cpe:2.3:a:libimobiledevice:usbmuxd"
+    ],
+    "uwsgi": [
+     "cpe:2.3:a:unbit:uwsgi"
+    ],
+    "v2ray-core": [
+     "cpe:2.3:a:v2fly:v2ray-core"
+    ],
+    "v4l2loopback": [
+     "cpe:2.3:o:v4l2loopback_project:v4l2loopback"
+    ],
+    "vala": [
+     "cpe:2.3:a:gnome:vala"
+    ],
+    "vim": [
+     "cpe:2.3:a:vim:vim"
+    ],
+    "vips": [
+     "cpe:2.3:a:libvips:libvips"
+    ],
+    "vsftpd": [
+     "cpe:2.3:a:vsftpd_project:vsftpd"
+    ],
+    "wavpack": [
+     "cpe:2.3:a:wavpack:wavpack"
+    ],
+    "websocketpp": [
+     "cpe:2.3:a:zaphoyd:websocketpp"
+    ],
+    "weechat": [
+     "cpe:2.3:a:weechat:weechat"
+    ],
+    "wget": [
+     "cpe:2.3:a:gnu:wget"
+    ],
+    "xfsprogs": [
+     "cpe:2.3:a:sgi:xfsprogs"
+    ],
+    "xinetd": [
+     "cpe:2.3:a:xinetd:xinetd"
+    ],
+    "xz": [
+     "cpe:2.3:a:tukaani:xz"
+    ],
+    "yajl": [
+     "cpe:2.3:a:yajl_project:yajl"
+    ],
+    "yaml": [
+     "cpe:2.3:a:pyyaml_project:pyyaml"
+    ],
+    "yara": [
+     "cpe:2.3:a:virustotal:yara"
+    ],
+    "yt-dlp": [
+     "cpe:2.3:a:yt-dlp_project:yt-dlp"
+    ],
+    "zabbix": [
+     "cpe:2.3:a:zabbix:zabbix"
+    ],
+    "zerotier": [
+     "cpe:2.3:a:zerotier:zerotierone"
+    ],
+    "zlog": [
+     "cpe:2.3:a:zlog_project:zlog"
+    ],
+    "zmq": [
+     "cpe:2.3:a:zeromq:libzmq"
+    ],
+    "znc": [
+     "cpe:2.3:a:znc:znc"
+    ],
+    "zsh": [
+     "cpe:2.3:a:zsh:zsh"
+    ],
+    "zstd": [
+     "cpe:2.3:a:facebook:zstandard"
+    ]
+   },
+   "release": "25.12"
+  },
+  "openwrt/routing": {
+   "at": "2026-12-08T21:51:37+00:00",
+   "packages": {
+    "bird2": [
+     "cpe:2.3:a:nic:bird"
+    ],
+    "opennds": [
+     "cpe:2.3:a:opennds:captive_portal"
+    ]
+   },
+   "release": "25.12"
+  },
+  "openwrt/telephony": {
+   "at": "2026-12-08T21:51:38+00:00",
+   "packages": {
+    "asterisk": [
+     "cpe:2.3:a:sangoma:asterisk"
+    ],
+    "coturn": [
+     "cpe:2.3:a:coturn_project:coturn"
+    ],
+    "freeswitch": [
+     "cpe:2.3:a:freeswitch:freeswitch"
+    ],
+    "kamailio": [
+     "cpe:2.3:a:kamailio:kamailio"
+    ],
+    "libosip2": [
+     "cpe:2.3:a:gnu:osip"
+    ],
+    "libsrtp": [
+     "cpe:2.3:a:cisco:libsrtp"
+    ],
+    "pjproject": [
+     "cpe:2.3:a:teluu:pjsip"
+    ],
+    "rtpproxy": [
+     "cpe:2.3:a:rtpproxy:rtpproxy"
+    ],
+    "sngrep": [
+     "cpe:2.3:a:irontec:sngrep"
+    ],
+    "sofia-sip": [
+     "cpe:2.3:a:signalwire:sofia-sip"
+    ]
+   },
+   "release": "25.12"
+  },
+  "openwrt/video": {
+   "at": "2026-12-08T21:51:38+00:00",
+   "packages": {
+    "gdk-pixbuf": [
+     "cpe:2.3:a:gnome:gdk-pixbuf"
+    ],
+    "gtk": [
+     "cpe:2.3:a:gnome:gtk"
+    ],
+    "llvm": [
+     "cpe:2.3:a:llvm:llvm"
+    ],
+    "pango": [
+     "cpe:2.3:a:gnome:pango"
+    ]
+   },
+   "release": "25.12"
+  }
+ }
+}

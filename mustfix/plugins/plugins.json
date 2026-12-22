@@ -1,0 +1,11 @@
+{
+ "openwrt": {
+  "os": ["openwrt"],
+  "command": ["python3", "/app/plugins/openwrt/declarations.py"],
+  "runs": [["openwrt/openwrt", "package/"], ["openwrt/packages"], ["openwrt/routing"], ["openwrt/telephony"],
+           ["openwrt/video"]],
+  "list_command": "apk list -I",
+  "lines": ["^(?P<name>\\S+)-(?P<version>\\d\\S*)\\s+\\S+\\s+\\{(?:[^}\\s]*/)?(?P<source>[^}/\\s]+)\\}.*\\[installed"],
+  "merge": "prefer"
+ }
+}

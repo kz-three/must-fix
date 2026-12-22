@@ -1,0 +1,16 @@
+#!/bin/sh
+
+# The name map, which says which NVD products a software name means. A mapping saved here is tagged
+# "by hand", and set accepts only product IDs that NVD has.
+#
+#   bin/name-map list                                        the mappings, must-fix's own included
+#   bin/name-map search "FortiGate" 7.2.4                    NVD's products for a name
+#   bin/name-map set "FortiGate" cpe:2.3:o:fortinet:fortios  save a mapping
+#   bin/name-map remove "FortiGate"                          delete one
+
+set -eu
+
+# Compose reads docker-compose.yml and .env from the must-fix folder, this script's parent.
+
+cd "$(dirname "$0")/.."
+exec docker compose exec scheduler python3 /app/name_map.py "$@"

@@ -1,0 +1,10 @@
+#!/bin/sh
+
+# The addresses the MCP server banned, newest first: why, and whether each ban is still in force.
+
+set -eu
+
+# Compose reads docker-compose.yml and .env from the must-fix folder, this script's parent.
+
+cd "$(dirname "$0")/.."
+exec docker compose exec mcp python3 /app/bans.py history

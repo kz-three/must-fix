@@ -1,0 +1,15 @@
+#!/bin/sh
+
+# The addresses each user of the MCP server called it from, with how many tool calls and uploads came
+# from each, most first. Only calls in the mcp container's log count, which starts again whenever the
+# container is recreated, as an update does.
+
+set -eu
+
+# Compose reads docker-compose.yml and .env from the must-fix folder, this script's parent. Each call's
+# log line starts with its time, then '<email> from <address>'; refused requests, which name no email,
+# don't count.
+
+cd "$(dirname "$0")/.."
+docker compose logs --no-log-prefix mcp \
+  | sed -nE 's/^[0-9-]{10} [0-9:]{8} ([^ ]+@[^ ]+ from [^ ]+) .*/\1/p' | sort | uniq -c | sort -rn

@@ -1,0 +1,11 @@
+#!/bin/sh
+
+# Run the nightly job now: the report, Claude's action plan when a Claude credential is set, and the
+# email when MAIL_TO is set.
+
+set -eu
+
+# Compose reads docker-compose.yml and .env from the must-fix folder, this script's parent.
+
+cd "$(dirname "$0")/.."
+exec docker compose exec scheduler python3 /app/scheduler.py --now
